@@ -97,6 +97,7 @@ const verifyFBToken = async (req, res, next) => {
    };
 
     // --- USER ROUTES ---
+    
 
     // Add new user
     app.post("/users", async (req, res) => {
@@ -783,7 +784,7 @@ app.patch("/posts/:id/downvote", async (req, res) => {
 
 
      // 5. Report a comment
-     app.post("/report-comment",verifyFBToken, verifyAdmin, async (req, res) => {
+     app.post("/report-comment",verifyFBToken, async (req, res) => {
         const { commentId, feedback } = req.body;
         const comment = await commentCollection.findOne({ _id: new ObjectId(commentId) });
 
@@ -804,7 +805,7 @@ app.patch("/posts/:id/downvote", async (req, res) => {
      });
 
 
-     app.get("/reported-comments",  async (req, res) => { 
+     app.get("/reported-comments", verifyAdmin,  async (req, res) => { 
       const page = parseInt(req.query.page) || 1;
       const limit = parseInt(req.query.limit) || 10;
       const skip = (page - 1) * limit;
